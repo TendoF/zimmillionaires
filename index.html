@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Zimmillionaires — Zimbabwe's Elite Lifestyle Magazine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root{
+  --paper:   #faf8f5;
+  --paper2:  #f3f0eb;
+  --paper3:  #ede9e2;
+  --ink:     #111010;
+  --ink2:    #2a2828;
+  --muted:   #8a8480;
+  --rule:    #d8d3cc;
+  --plat:    #b8b4ae;
+  --white:   #ffffff;
+
+  --display: 'Abril Fatface', serif;
+  --serif:   'Cormorant', Georgia, serif;
+  --sans:    'Jost', sans-serif;
+}
+
+/* ─────────────────────────────────────────
+   RESET + BASE
+───────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  overflow-x:hidden;
+}
+::selection{background:var(--ink);color:var(--paper)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--ink)}
+
+/* ─────────────────────────────────────────
+   CURSOR
+───────────────────────────────────────── */
+#c-dot,#c-ring{
+  position:fixed;pointer-events:none;z-index:99999;
+  border-radius:50%;transform:translate(-50%,-50%);
+}
+#c-dot{width:5px;height:5px;background:var(--ink)}
+#c-ring{
+  width:28px;height:28px;
+  border:1px solid rgba(17,16,16,.35);
+  transition:width .35s,height .35s,border-color .35s;
+}
+body.hov #c-ring{width:48px;height:48px;border-color:var(--ink)}
+
+/* ─────────────────────────────────────────
+   LOADER — simple, non-blocking
+───────────────────────────────────────── */
+#loader{
+  position:fixed;inset:0;z-index:10000;
+  background:var(--paper);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3rem;
+  opacity:1;
+  animation: loaderAuto 2s ease forwards;
+  pointer-events:none;
+}
+@keyframes loaderAuto{
+  0%{opacity:1}
+  70%{opacity:1}
+  100%{opacity:0;visibility:hidden}
+}
+#loader.gone{opacity:0;visibility:hidden;pointer-events:none}
+.ldr-word{
+  font-family:var(--display);
+  font-size:clamp(3rem,8vw,7rem);
+  color:var(--ink);
+  overflow:hidden;
+  letter-spacing:-.02em;
+}
+.ldr-word span{
+  display:inline-block;
+  animation:ldr-up 1s cubic-bezier(.16,1,.3,1) forwards;
+  opacity:0;transform:translateY(100%);
+}
+.ldr-word span:nth-child(1){animation-delay:.1s}
+.ldr-word span:nth-child(2){animation-delay:.18s}
+.ldr-word span:nth-child(3){animation-delay:.26s}
+.ldr-word span:nth-child(4){animation-delay:.34s}
+.ldr-word span:nth-child(5){animation-delay:.42s}
+.ldr-word span:nth-child(6){animation-delay:.50s}
+.ldr-word span:nth-child(7){animation-delay:.58s}
+.ldr-word span:nth-child(8){animation-delay:.66s}
+.ldr-word span:nth-child(9){animation-delay:.74s}
+.ldr-word span:nth-child(10){animation-delay:.82s}
+.ldr-word span:nth-child(11){animation-delay:.90s}
+.ldr-word span:nth-child(12){animation-delay:.98s}
+.ldr-word span:nth-child(13){animation-delay:1.06s}
+.ldr-word span:nth-child(14){animation-delay:1.14s}
+@keyframes ldr-up{to{opacity:1;transform:translateY(0)}}
+.ldr-sub{
+  font-family:var(--sans);font-size:.6rem;letter-spacing:.55em;
+  text-transform:uppercase;color:var(--plat);font-weight:400;
+  opacity:0;animation:fadein 1s 1.2s forwards;
+}
+@keyframes fadein{to{opacity:1}}
+
+/* ─────────────────────────────────────────
+   NAV  — magazine masthead style
+───────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+  padding:0 5vw;
+  transition:box-shadow .4s;
+}
+nav.lifted{box-shadow:0 2px 40px rgba(0,0,0,.06)}
+.nav-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 0 .6rem;
+  border-bottom:1px solid var(--rule);
+}
+.nav-date{
+  font-family:var(--sans);font-size:.56rem;letter-spacing:.38em;
+  text-transform:uppercase;color:var(--plat);font-weight:400;
+}
+.nav-logo{
+  font-family:var(--display);
+  font-size:clamp(1.3rem,2.5vw,2rem);
+  color:var(--ink);
+  letter-spacing:-.01em;
+  line-height:1;
+}
+.nav-social{display:flex;gap:1.1rem}
+.nav-soc-link{
+  width:28px;height:28px;border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .3s,background .3s;cursor:none;
+}
+.nav-soc-link:hover{border-color:var(--ink);background:var(--ink)}
+.nav-soc-link:hover svg{stroke:var(--paper)}
+.nav-soc-link svg{width:11px;height:11px;stroke:var(--muted);fill:none;stroke-width:1.5;transition:stroke .3s}
+.nav-bottom{
+  display:flex;align-items:center;justify-content:center;gap:3.5rem;
+  padding:.65rem 0;
+}
+.nav-bottom a{
+  font-family:var(--sans);font-size:.58rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--ink2);font-weight:400;
+  transition:color .3s;cursor:none;position:relative;
+}
+.nav-bottom a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+  background:var(--ink);transition:width .3s;
+}
+.nav-bottom a:hover{color:var(--ink)}
+.nav-bottom a:hover::after{width:100%}
+.nav-ham{
+  display:flex;cursor:pointer;background:none;border:none;
+  flex-direction:column;justify-content:center;gap:5px;
+  padding:8px;width:40px;height:40px;position:relative;flex-shrink:0;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  z-index:1001;
+}
+.nav-ham span{
+  display:block;width:22px;height:1.5px;background:var(--ink);
+  transition:transform .38s cubic-bezier(.77,0,.175,1),opacity .2s,width .3s;
+  transform-origin:center;
+  pointer-events:none;
+}
+/* Hide on desktop — shown only on mobile via media query */
+@media(min-width:769px){.nav-ham{display:none}}
+/* Animated X state */
+.nav-ham.active span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-ham.active span:nth-child(2){opacity:0;width:0}
+.nav-ham.active span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* DRAWER */
+.drawer{
+  position:fixed;inset:0;z-index:9000;background:var(--paper);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  transform:translateX(100%);
+  transition:transform .5s cubic-bezier(.77,0,.175,1);
+  overflow:hidden;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-inner{
+  display:flex;flex-direction:column;align-items:center;gap:0;width:100%;
+}
+.drawer a{
+  font-family:var(--display);font-size:clamp(1.2rem,5vw,1.8rem);
+  color:var(--ink);
+  padding:.65rem 0;border-bottom:1px solid var(--rule);width:80%;text-align:center;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .4s,transform .4s,color .25s;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.drawer.open a{opacity:1;transform:translateY(0)}
+.drawer.open .drawer-inner a:nth-child(1){transition-delay:.10s}
+.drawer.open .drawer-inner a:nth-child(2){transition-delay:.17s}
+.drawer.open .drawer-inner a:nth-child(3){transition-delay:.24s}
+.drawer.open .drawer-inner a:nth-child(4){transition-delay:.31s}
+.drawer.open .drawer-inner a:nth-child(5){transition-delay:.38s}
+.drawer.open .drawer-inner a:nth-child(6){transition-delay:.45s}
+.drawer a:active{opacity:.4}
+.drawer-top{
+  position:absolute;top:0;left:0;right:0;
+  padding:1rem 5vw;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--rule);
+}
+.drawer-logo{font-family:var(--display);font-size:1.1rem;color:var(--ink)}
+.drawer-close-btn{
+  width:40px;height:40px;border:1px solid var(--rule);
+  background:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s,border-color .3s;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.drawer-close-btn:active,.drawer-close-btn:hover{background:var(--ink);border-color:var(--ink)}
+.drawer-close-btn:active svg,.drawer-close-btn:hover svg{stroke:var(--paper)}
+.drawer-close-btn svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:1.5;transition:stroke .3s;pointer-events:none}
+.drawer-foot{
+  position:absolute;bottom:2rem;left:0;right:0;
+  display:flex;justify-content:center;gap:1rem;
+}
+.drawer-foot a{
+  width:38px;height:38px;border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s,border-color .3s;
+  cursor:pointer;
+  opacity:1 !important;transform:none !important;
+  -webkit-tap-highlight-color:transparent;
+}
+.drawer-foot a:active,.drawer-foot a:hover{background:var(--ink);border-color:var(--ink)}
+.drawer-foot a:active svg,.drawer-foot a:hover svg{stroke:var(--paper)}
+.drawer-foot a svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:1.5;transition:stroke .3s;pointer-events:none}
+.d-close{display:none}
+
+/* ─────────────────────────────────────────
+   § 1  HERO — full-bleed editorial cover
+───────────────────────────────────────── */
+#hero{
+  margin-top:90px; /* nav height */
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 90px);
+  border-bottom:1px solid var(--rule);
+}
+.hero-text-col{
+  padding:7vw 6vw 6vw;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border-right:1px solid var(--rule);
+}
+.hero-kicker{
+  font-family:var(--sans);font-size:.6rem;letter-spacing:.5em;
+  text-transform:uppercase;color:var(--muted);font-weight:400;
+  display:flex;align-items:center;gap:1rem;
+}
+.hero-kicker-line{width:28px;height:1px;background:var(--plat)}
+.hero-main-hed{
+  font-family:var(--display);
+  font-size:clamp(3.5rem,7.5vw,8.5rem);
+  line-height:.91;
+  color:var(--ink);
+  letter-spacing:-.02em;
+  opacity:0;animation:slide-up .95s .3s cubic-bezier(.16,1,.3,1) forwards;
+  animation-fill-mode:forwards;
+}
+.hero-main-hed em{
+  font-family:var(--serif);
+  font-style:italic;font-weight:300;
+  font-size:1.08em;
+  display:block;
+  margin-left:.04em;
+}
+.hero-deck{
+  font-family:var(--serif);
+  font-size:clamp(1rem,1.6vw,1.25rem);
+  font-style:italic;
+  color:var(--ink2);
+  line-height:1.65;
+  max-width:440px;
+  opacity:0;animation:slide-up .95s .55s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-actions{
+  display:flex;align-items:center;gap:2rem;
+  opacity:0;animation:slide-up .95s .75s cubic-bezier(.16,1,.3,1) forwards;
+}
+.btn-primary{
+  font-family:var(--sans);font-size:.58rem;letter-spacing:.35em;
+  text-transform:uppercase;font-weight:400;
+  background:var(--ink);color:var(--paper);
+  padding:.85rem 2.2rem;
+  transition:background .3s,color .3s;cursor:none;display:inline-block;
+}
+.btn-primary:hover{background:var(--ink2)}
+.btn-text{
+  font-family:var(--sans);font-size:.58rem;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--muted);font-weight:400;
+  display:flex;align-items:center;gap:.7rem;cursor:none;transition:color .3s;
+}
+.btn-text:hover{color:var(--ink)}
+.btn-text svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.2;transition:transform .3s}
+.btn-text:hover svg{transform:translateX(3px)}
+.hero-img-col{
+  position:relative;overflow:hidden;
+  opacity:0;animation:fadein 1.2s .2s forwards;
+}
+.hero-img-col img{
+  position:absolute;inset:0;
+  transition:transform 18s ease;
+}
+.hero-img-col:hover img{transform:scale(1.03)}
+.hero-issue-badge{
+  position:absolute;bottom:2.5rem;left:2.5rem;
+  background:var(--paper);
+  padding:1rem 1.4rem;
+  border:1px solid var(--rule);
+}
+.hib-vol{font-family:var(--sans);font-size:.5rem;letter-spacing:.4em;text-transform:uppercase;color:var(--plat)}
+.hib-num{font-family:var(--display);font-size:2rem;color:var(--ink);line-height:1;margin-top:.2rem}
+.hib-label{font-family:var(--sans);font-size:.5rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:.1rem}
+
+/* ─────────────────────────────────────────
+   § 2  STAT BAR
+───────────────────────────────────────── */
+.stat-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--rule);
+}
+.stat-cell{
+  padding:2.2rem 2rem;
+  border-right:1px solid var(--rule);
+  display:flex;flex-direction:column;gap:.5rem;
+}
+.stat-cell:last-child{border-right:none}
+.stat-num{
+  font-family:var(--display);
+  font-size:clamp(2rem,3.5vw,3rem);
+  color:var(--ink);line-height:1;
+}
+.stat-label{
+  font-family:var(--sans);font-size:.54rem;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--plat);font-weight:400;
+}
+
+/* ─────────────────────────────────────────
+   SHARED SECTION SPACING
+───────────────────────────────────────── */
+.section{padding:7rem 5vw}
+.section-border{border-bottom:1px solid var(--rule)}
+.section-head{margin-bottom:4rem;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.section-kicker{font-family:var(--sans);font-size:.58rem;letter-spacing:.45em;text-transform:uppercase;color:var(--plat);font-weight:400;margin-bottom:.8rem}
+.section-title{font-family:var(--display);font-size:clamp(1.8rem,3.5vw,3rem);color:var(--ink);line-height:1.02;letter-spacing:-.01em}
+.section-title em{font-family:var(--serif);font-style:italic;font-weight:300}
+.link-see-all{
+  font-family:var(--sans);font-size:.57rem;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--muted);font-weight:400;
+  display:flex;align-items:center;gap:.6rem;cursor:none;
+  border-bottom:1px solid var(--rule);padding-bottom:2px;
+  transition:color .3s,border-color .3s;white-space:nowrap;
+}
+.link-see-all:hover{color:var(--ink);border-color:var(--ink)}
+.link-see-all svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.5;transition:transform .3s}
+.link-see-all:hover svg{transform:translateX(3px)}
+
+/* ─────────────────────────────────────────
+   § 3  ABOUT — magazine spread style
+───────────────────────────────────────── */
+#about{background:var(--white)}
+.about-grid{
+  display:grid;grid-template-columns:1fr 2px 1fr;
+  gap:0;align-items:start;
+}
+.about-col{padding:0 4rem}
+.about-col:first-child{padding-left:0}
+.about-col:last-child{padding-right:0}
+.about-divider{background:var(--rule);align-self:stretch}
+.about-overline{
+  font-family:var(--sans);font-size:.55rem;letter-spacing:.5em;
+  text-transform:uppercase;color:var(--plat);font-weight:400;margin-bottom:1.5rem;
+}
+.about-pull{
+  font-family:var(--display);
+  font-size:clamp(1.8rem,3vw,2.8rem);
+  color:var(--ink);line-height:1.08;
+  letter-spacing:-.01em;
+  margin-bottom:2.5rem;
+}
+.about-pull em{font-family:var(--serif);font-style:italic;font-weight:300}
+.about-body{
+  font-family:var(--sans);font-size:.88rem;color:var(--muted);
+  line-height:1.95;font-weight:300;
+}
+.about-body + .about-body{margin-top:1.2rem}
+.about-img-wrap{
+  margin-top:3.5rem;position:relative;
+}
+.about-img-wrap img{width:100%;height:360px;object-fit:cover;filter:grayscale(8%)}
+.about-img-caption{
+  margin-top:1rem;
+  font-family:var(--serif);font-style:italic;font-size:.85rem;
+  color:var(--plat);line-height:1.5;
+}
+.pillars-list{margin-top:3rem;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
+.pillar-row{
+  padding:1.4rem 0;border-bottom:1px solid var(--rule);
+  display:flex;align-items:flex-start;gap:1.4rem;cursor:none;
+  transition:background .3s;
+}
+.pillar-row:hover{background:var(--paper2);margin:0 -1rem;padding:1.4rem 1rem}
+.pillar-num{
+  font-family:var(--serif);font-style:italic;
+  font-size:1.1rem;color:var(--plat);flex-shrink:0;width:20px;
+}
+.pillar-icon{
+  width:32px;height:32px;border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:border-color .3s,background .3s;
+}
+.pillar-row:hover .pillar-icon{border-color:var(--ink);background:var(--ink)}
+.pillar-row:hover .pillar-icon svg{stroke:var(--paper)}
+.pillar-icon svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:1.5;transition:stroke .3s}
+.pillar-content h4{
+  font-family:var(--sans);font-size:.65rem;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--ink);font-weight:400;margin-bottom:.35rem;
+}
+.pillar-content p{font-size:.8rem;color:var(--muted);line-height:1.7}
+
+/* ─────────────────────────────────────────
+   § 4  FEATURED STORIES
+───────────────────────────────────────── */
+#featured{background:var(--paper)}
+.stories-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:1px;background:var(--rule)}
+.story-hero{grid-row:1/3;position:relative;overflow:hidden;cursor:none}
+.story-sm{position:relative;overflow:hidden;cursor:none;background:var(--paper)}
+.story-hero img,.story-sm img{height:100%;min-height:260px;transition:transform .8s cubic-bezier(.25,.46,.45,.94)}
+.story-hero img{min-height:560px}
+.story-hero:hover img,.story-sm:hover img{transform:scale(1.04)}
+.story-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(17,16,16,.82) 0%,rgba(17,16,16,0) 55%);
+  padding:2rem;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.story-category{
+  font-family:var(--sans);font-size:.52rem;letter-spacing:.4em;
+  text-transform:uppercase;color:rgba(250,248,245,.7);font-weight:400;
+  margin-bottom:.7rem;
+}
+.story-hed{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(.95rem,1.8vw,1.4rem);
+  color:var(--white);line-height:1.3;font-weight:400;
+}
+.story-hero .story-hed{font-size:clamp(1.4rem,2.4vw,2rem)}
+.story-meta{
+  margin-top:.7rem;font-family:var(--sans);font-size:.5rem;
+  letter-spacing:.22em;color:rgba(250,248,245,.5);text-transform:uppercase;
+}
+
+/* ─────────────────────────────────────────
+   § 5  LIFESTYLE CATEGORIES
+   Full-width horizontal scroll magazine
+───────────────────────────────────────── */
+#lifestyle{background:var(--white)}
+.ls-rail{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--rule);
+  margin-top:4rem;
+}
+.ls-tile{
+  background:var(--white);position:relative;overflow:hidden;
+  height:500px;cursor:none;
+}
+.ls-tile img{
+  position:absolute;inset:0;
+  filter:grayscale(20%) brightness(.88);
+  transition:transform 1s cubic-bezier(.25,.46,.45,.94),filter .6s;
+}
+.ls-tile:hover img{transform:scale(1.06);filter:grayscale(0%) brightness(.7)}
+.ls-tile-body{
+  position:absolute;inset:0;
+  padding:2.5rem 2rem;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(to top,rgba(17,16,16,.88) 0%,rgba(17,16,16,.05) 60%);
+  transition:background .5s;
+}
+.ls-tile:hover .ls-tile-body{background:linear-gradient(to top,rgba(17,16,16,.94) 0%,rgba(17,16,16,.2) 60%)}
+.ls-tile-num{
+  font-family:var(--display);
+  font-size:6rem;color:rgba(250,248,245,.06);
+  position:absolute;top:1rem;right:1.5rem;line-height:1;
+  transition:color .5s;
+}
+.ls-tile:hover .ls-tile-num{color:rgba(250,248,245,.1)}
+.ls-tile-icon{
+  width:38px;height:38px;border:1px solid rgba(250,248,245,.3);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.2rem;
+  transition:border-color .3s,background .3s;
+}
+.ls-tile:hover .ls-tile-icon{border-color:rgba(250,248,245,.8);background:rgba(250,248,245,.1)}
+.ls-tile-icon svg{width:16px;height:16px;stroke:rgba(250,248,245,.75);fill:none;stroke-width:1.4;transition:stroke .3s}
+.ls-tile:hover .ls-tile-icon svg{stroke:var(--white)}
+.ls-tile h3{
+  font-family:var(--display);font-size:1.6rem;
+  color:var(--white);margin-bottom:.6rem;letter-spacing:-.01em;
+}
+.ls-tile p{font-size:.78rem;color:rgba(250,248,245,.65);line-height:1.75;margin-bottom:1.2rem}
+.ls-tile-link{
+  font-family:var(--sans);font-size:.52rem;letter-spacing:.3em;
+  text-transform:uppercase;color:rgba(250,248,245,.5);
+  display:flex;align-items:center;gap:.6rem;
+  opacity:0;transform:translateY(6px);
+  transition:opacity .35s,transform .35s;cursor:none;
+}
+.ls-tile-link svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.5}
+.ls-tile:hover .ls-tile-link{opacity:1;transform:translateY(0);color:rgba(250,248,245,.85)}
+
+/* ─────────────────────────────────────────
+   § 6  PULL QUOTE — editorial centrepiece
+───────────────────────────────────────── */
+#pullquote{
+  background:var(--ink);
+  padding:8rem 5vw;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.pq-rule-top,.pq-rule-bottom{
+  position:absolute;left:5vw;right:5vw;height:1px;
+  background:rgba(250,248,245,.08);
+}
+.pq-rule-top{top:4rem}.pq-rule-bottom{bottom:4rem}
+.pq-inner{max-width:820px;margin:0 auto;position:relative}
+.pq-open{
+  font-family:var(--display);font-size:9rem;
+  color:rgba(250,248,245,.07);line-height:.6;
+  display:block;margin-bottom:1.5rem;
+}
+.pq-text{
+  font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:clamp(1.7rem,3.2vw,2.8rem);
+  color:var(--paper);line-height:1.45;
+}
+.pq-source{
+  margin-top:2.5rem;
+  font-family:var(--sans);font-size:.56rem;letter-spacing:.45em;
+  text-transform:uppercase;color:rgba(250,248,245,.35);font-weight:400;
+}
+.pq-col-l,.pq-col-r{
+  position:absolute;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.8rem;
+}
+.pq-col-l{left:0}.pq-col-r{right:0}
+.pq-vert{
+  font-family:var(--sans);font-size:.48rem;letter-spacing:.5em;
+  text-transform:uppercase;color:rgba(250,248,245,.2);
+  writing-mode:vertical-rl;
+}
+.pq-dot{width:3px;height:3px;border-radius:50%;background:rgba(250,248,245,.15)}
+
+/* ─────────────────────────────────────────
+   § 7  COMMUNITY / PRESENCE
+───────────────────────────────────────── */
+#presence{background:var(--paper2)}
+.presence-split{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.pres-left h2{font-family:var(--display);font-size:clamp(2rem,3.5vw,3rem);color:var(--ink);letter-spacing:-.01em;margin-top:.8rem}
+.pres-left h2 em{font-family:var(--serif);font-style:italic;font-weight:300}
+.platform-table{margin-top:3rem;border-top:1px solid var(--rule)}
+.pt-row{
+  display:flex;align-items:center;gap:1.5rem;
+  padding:1.2rem 0;border-bottom:1px solid var(--rule);
+  cursor:none;transition:background .3s;
+}
+.pt-row:hover{background:var(--paper3);margin:0 -.5rem;padding:1.2rem .5rem}
+.pt-icon{
+  width:34px;height:34px;border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:border-color .3s,background .3s;
+}
+.pt-row:hover .pt-icon{border-color:var(--ink);background:var(--ink)}
+.pt-row:hover .pt-icon svg{stroke:var(--paper)}
+.pt-icon svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:1.5;transition:all .3s}
+.pt-name{
+  font-family:var(--sans);font-size:.6rem;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--ink2);font-weight:400;flex:1;
+}
+.pt-count{
+  font-family:var(--serif);font-style:italic;font-size:1.1rem;
+  color:var(--ink);white-space:nowrap;
+}
+.pt-bar-wrap{flex:0 0 80px}
+.pt-bar-track{height:1px;background:var(--rule);width:100%}
+.pt-bar-fill{height:100%;background:var(--ink);transition:width 2s ease}
+/* gallery grid right side */
+.pres-right{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px;gap:3px}
+.gal-cell{overflow:hidden;position:relative;cursor:none}
+.gal-cell:nth-child(1){grid-row:1/3}
+.gal-cell:nth-child(5){grid-column:1/3;height:auto}
+.gal-cell img{filter:grayscale(10%);transition:transform .7s,filter .5s}
+.gal-cell:hover img{transform:scale(1.06);filter:grayscale(0%)}
+.gal-hover{position:absolute;inset:0;background:rgba(17,16,16,.45);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.gal-cell:hover .gal-hover{opacity:1}
+.gal-hover svg{width:20px;height:20px;stroke:var(--white);fill:none;stroke-width:1.2}
+
+/* ─────────────────────────────────────────
+   § 8  ADVERTISE
+───────────────────────────────────────── */
+#advertise{background:var(--white)}
+.adv-layout{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
+.adv-col{background:var(--white);padding:4.5rem}
+.adv-col:first-child{padding-left:0}
+.adv-col:last-child{padding-right:0}
+.adv-overline{font-family:var(--sans);font-size:.56rem;letter-spacing:.45em;text-transform:uppercase;color:var(--plat);font-weight:400;margin-bottom:1.4rem}
+.adv-hed{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.6rem);color:var(--ink);letter-spacing:-.01em;line-height:1.06;margin-bottom:2rem}
+.adv-hed em{font-family:var(--serif);font-style:italic;font-weight:300}
+.adv-body{font-family:var(--sans);font-size:.86rem;color:var(--muted);line-height:1.9;margin-bottom:1.2rem}
+.pkg-stack{margin-top:2.5rem;display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.pkg-item{
+  padding:1.5rem 0;border-bottom:1px solid var(--rule);
+  position:relative;cursor:none;transition:background .3s;
+}
+.pkg-item.feat{background:var(--paper2);padding:1.5rem 1rem;margin:0 -1rem}
+.pkg-badge{
+  position:absolute;top:.8rem;right:0;
+  font-family:var(--sans);font-size:.48rem;letter-spacing:.25em;
+  text-transform:uppercase;background:var(--ink);color:var(--paper);
+  padding:.2rem .65rem;font-weight:400;
+}
+.pkg-tier{font-family:var(--sans);font-size:.54rem;letter-spacing:.3em;text-transform:uppercase;color:var(--plat);margin-bottom:.4rem;font-weight:400}
+.pkg-name{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--ink);margin-bottom:.6rem}
+.pkg-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.pkg-tag{font-family:var(--sans);font-size:.48rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:.15rem .5rem;font-weight:300}
+/* FORM side */
+.form-hed{font-family:var(--serif);font-style:italic;font-size:1.7rem;color:var(--ink);margin-bottom:.3rem}
+.form-sub{font-family:var(--sans);font-size:.8rem;color:var(--plat);margin-bottom:2.5rem}
+.fg{margin-bottom:1.2rem}
+.fg label{
+  display:block;font-family:var(--sans);font-size:.54rem;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:.5rem;font-weight:400;
+}
+.fg input,.fg select,.fg textarea{
+  width:100%;background:var(--paper);border:1px solid var(--rule);
+  padding:.85rem 1rem;color:var(--ink);font-family:var(--sans);
+  font-size:.85rem;font-weight:300;outline:none;
+  transition:border-color .3s;appearance:none;resize:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--ink)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--plat)}
+.fg select option{background:var(--paper)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-submit{
+  width:100%;padding:1.05rem;border:none;cursor:none;
+  background:var(--ink);color:var(--paper);
+  font-family:var(--sans);font-size:.58rem;letter-spacing:.35em;
+  text-transform:uppercase;font-weight:400;
+  transition:background .3s;margin-top:.4rem;
+}
+.form-submit:hover{background:var(--ink2)}
+
+/* ─────────────────────────────────────────
+   § 9  TESTIMONIALS
+───────────────────────────────────────── */
+#testimonials{background:var(--paper2);overflow:hidden}
+.test-marquee-wrap{overflow:hidden;position:relative;margin-top:4rem}
+.test-fade-l,.test-fade-r{
+  position:absolute;top:0;bottom:0;width:160px;z-index:2;pointer-events:none;
+}
+.test-fade-l{left:0;background:linear-gradient(to right,var(--paper2),transparent)}
+.test-fade-r{right:0;background:linear-gradient(to left,var(--paper2),transparent)}
+.test-track{display:flex;gap:1.5rem;animation:tmq 40s linear infinite}
+.test-track:hover{animation-play-state:paused}
+@keyframes tmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.test-card{
+  min-width:360px;flex-shrink:0;background:var(--white);
+  border:1px solid var(--rule);padding:2.5rem;
+  transition:border-color .3s;
+}
+.test-card:hover{border-color:var(--plat)}
+.test-stars{display:flex;gap:.3rem;margin-bottom:1.4rem}
+.test-stars svg{width:11px;height:11px;fill:var(--ink);stroke:none}
+.test-quote{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:1.05rem;color:var(--ink2);line-height:1.78;margin-bottom:1.6rem;
+}
+.test-author{display:flex;align-items:center;gap:1rem}
+.test-av{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--rule);filter:grayscale(15%)}
+.test-name{font-family:var(--sans);font-size:.6rem;letter-spacing:.15em;color:var(--ink);text-transform:uppercase;font-weight:400}
+.test-role{font-size:.72rem;color:var(--plat);margin-top:.1rem;font-family:var(--sans)}
+
+/* ─────────────────────────────────────────
+   § 10  JOIN / NEWSLETTER
+───────────────────────────────────────── */
+#join{
+  background:var(--paper3);
+  padding:10rem 5vw;
+  border-top:1px solid var(--rule);
+}
+.join-inner{max-width:680px;margin:0 auto;text-align:center}
+.join-hed{
+  font-family:var(--display);
+  font-size:clamp(2.5rem,6vw,5.5rem);
+  color:var(--ink);line-height:.95;letter-spacing:-.02em;
+  margin:1rem 0 1.8rem;
+}
+.join-hed em{font-family:var(--serif);font-style:italic;font-weight:300;font-size:1.05em}
+.join-sub{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(.95rem,1.5vw,1.15rem);
+  color:var(--muted);line-height:1.75;
+  max-width:480px;margin:0 auto 3.5rem;
+}
+.join-form{
+  display:flex;max-width:460px;margin:0 auto 3.5rem;
+  border:1px solid var(--ink);
+}
+.join-input{
+  flex:1;padding:1rem 1.3rem;background:transparent;border:none;
+  font-family:var(--sans);font-size:.85rem;color:var(--ink);
+  outline:none;font-weight:300;
+}
+.join-input::placeholder{color:var(--plat)}
+.join-btn{
+  padding:1rem 1.8rem;background:var(--ink);border:none;cursor:none;
+  font-family:var(--sans);font-size:.56rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--paper);font-weight:400;
+  white-space:nowrap;transition:background .3s;
+}
+.join-btn:hover{background:var(--ink2)}
+.social-links{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.soc-sep{font-family:var(--sans);font-size:.54rem;letter-spacing:.38em;text-transform:uppercase;color:var(--plat);font-weight:400}
+.soc-a{
+  width:38px;height:38px;border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .3s,background .3s;cursor:none;
+}
+.soc-a:hover{border-color:var(--ink);background:var(--ink)}
+.soc-a:hover svg{stroke:var(--paper)}
+.soc-a svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:1.5;transition:stroke .3s}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer{
+  background:var(--ink);
+  padding:6rem 5vw 3rem;
+  color:var(--paper);
+}
+.foot-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;
+  gap:4rem;padding-bottom:5rem;
+  border-bottom:1px solid rgba(250,248,245,.1);
+}
+.foot-brand-name{
+  font-family:var(--display);
+  font-size:clamp(1.4rem,2vw,1.8rem);
+  color:var(--paper);letter-spacing:-.01em;
+  margin-bottom:1.4rem;
+}
+.foot-brand-body{
+  font-family:var(--sans);font-size:.82rem;
+  color:rgba(250,248,245,.4);line-height:1.9;
+  max-width:280px;font-weight:300;
+}
+.foot-contact{margin-top:2rem;display:flex;flex-direction:column;gap:.8rem}
+.foot-link{
+  display:flex;align-items:center;gap:.8rem;
+  font-size:.78rem;color:rgba(250,248,245,.4);text-decoration:none;
+  transition:color .3s;font-family:var(--sans);font-weight:300;
+}
+.foot-link:hover{color:rgba(250,248,245,.9)}
+.foot-link svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.5;opacity:.6;flex-shrink:0}
+.foot-col h5{
+  font-family:var(--sans);font-size:.54rem;letter-spacing:.4em;
+  text-transform:uppercase;color:rgba(250,248,245,.3);font-weight:400;margin-bottom:1.6rem;
+}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.85rem}
+.foot-col ul a{
+  font-size:.8rem;color:rgba(250,248,245,.5);font-family:var(--sans);font-weight:300;
+  transition:color .3s;display:flex;align-items:center;gap:.5rem;
+}
+.foot-col ul a::before{content:'';width:10px;height:1px;background:rgba(250,248,245,.15);flex-shrink:0;transition:all .3s}
+.foot-col ul a:hover{color:rgba(250,248,245,.9)}
+.foot-col ul a:hover::before{background:rgba(250,248,245,.6);width:14px}
+.foot-bottom{
+  padding-top:2.5rem;display:flex;
+  justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.foot-copy{
+  font-family:var(--sans);font-size:.53rem;letter-spacing:.25em;
+  text-transform:uppercase;color:rgba(250,248,245,.25);font-weight:300;
+}
+.foot-copy span{color:rgba(250,248,245,.5)}
+.foot-legal{display:flex;gap:2rem}
+.foot-legal a{
+  font-family:var(--sans);font-size:.5rem;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(250,248,245,.25);transition:color .3s;
+}
+.foot-legal a:hover{color:rgba(250,248,245,.7)}
+
+/* ─────────────────────────────────────────
+   REVEAL ANIMATIONS
+───────────────────────────────────────── */
+@keyframes slide-up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.rv-l{opacity:0;transform:translateX(-22px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.rv-r{opacity:0;transform:translateX(22px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.rv.in,.rv-l.in,.rv-r.in{opacity:1;transform:translate(0,0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.26s}.d4{transition-delay:.36s}
+/* Fallback: if JS fails or is slow, show everything after 3s */
+.js-loaded .rv,.js-loaded .rv-l,.js-loaded .rv-r{transition-duration:.85s}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE — TABLET
+───────────────────────────────────────── */
+@media(max-width:1100px){
+  #hero{grid-template-columns:1fr}
+  .hero-img-col{height:55vh;min-height:360px;position:relative}
+  .hero-text-col{border-right:none;border-bottom:1px solid var(--rule)}
+  .about-grid{grid-template-columns:1fr;gap:0}
+  .about-divider{display:none}
+  .about-col{padding:0 0 3.5rem}
+  .presence-split{grid-template-columns:1fr;gap:4rem}
+  .adv-layout{grid-template-columns:1fr;background:none;gap:0}
+  .adv-col{padding:0 0 4rem;border-bottom:1px solid var(--rule)}
+  .adv-col:last-child{border-bottom:none;padding-top:3rem}
+  .foot-top{grid-template-columns:1fr 1fr;gap:2.5rem}
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE — MOBILE
+───────────────────────────────────────── */
+@media(max-width:768px){
+  /* hide cursor on touch */
+  #c-dot,#c-ring{display:none}
+  body{cursor:auto}
+
+  /* NAV */
+  nav{padding:0 5vw}
+  .nav-top{padding:.75rem 0}
+  .nav-date{display:none}
+  .nav-bottom{display:none}
+  .nav-ham{display:flex}
+  .nav-social{display:none}
+  .nav-top > a.btn-primary{display:none}
+
+  /* hero nav offset */
+  #hero{margin-top:56px;grid-template-columns:1fr;min-height:auto}
+  .hero-text-col{padding:2rem 5vw 2.5rem;gap:2rem;border-right:none;border-bottom:1px solid var(--rule)}
+  .hero-main-hed{font-size:clamp(3rem,13vw,5.5rem)}
+  .hero-deck{font-size:1rem;max-width:100%}
+  .hero-actions{flex-direction:column;align-items:flex-start;gap:1.2rem}
+  .hero-img-col{height:52vw;min-height:240px}
+  .hero-issue-badge{bottom:1.2rem;left:1.2rem;padding:.7rem 1rem}
+  .hib-num{font-size:1.4rem}
+
+  /* stat bar */
+  .stat-bar{grid-template-columns:1fr 1fr}
+  .stat-cell{padding:1.4rem 1.2rem}
+  .stat-cell:nth-child(2){border-right:none}
+  .stat-cell:nth-child(3){border-top:1px solid var(--rule)}
+  .stat-cell:nth-child(4){border-top:1px solid var(--rule);border-right:none}
+
+  /* sections */
+  .section{padding:4rem 5vw}
+  .section-head{flex-direction:column;align-items:flex-start;gap:1rem;margin-bottom:2.5rem}
+
+  /* about */
+  .about-img-wrap img{height:220px}
+  .about-pull{font-size:clamp(1.5rem,7vw,2.2rem)}
+  .pillar-row{gap:1rem}
+
+  /* stories */
+  .stories-layout{grid-template-columns:1fr;background:none;gap:1px}
+  .story-hero{grid-row:auto}
+  .story-hero img{min-height:260px}
+  .story-sm img{min-height:200px}
+
+  /* lifestyle */
+  .ls-rail{grid-template-columns:1fr;background:none;gap:1px}
+  .ls-tile{height:320px}
+  .ls-tile-num{font-size:4rem}
+
+  /* pullquote */
+  #pullquote{padding:5rem 5vw}
+  .pq-col-l,.pq-col-r{display:none}
+  .pq-text{font-size:clamp(1.3rem,5.5vw,2rem)}
+  .pq-open{font-size:6rem}
+
+  /* presence */
+  .pres-right{
+    display:grid;grid-template-columns:1fr 1fr;
+    grid-template-rows:repeat(3,150px);gap:3px;
+  }
+  .gal-cell:nth-child(1){grid-row:auto}
+  .gal-cell:nth-child(4){grid-column:auto}
+  .gal-cell:nth-child(5){grid-column:auto}
+
+  /* advertise */
+  .adv-layout{background:none}
+  .pkg-item.feat{margin:0;padding:1.5rem 0}
+
+  /* testimonials */
+  .test-card{min-width:280px;padding:1.8rem}
+
+  /* join */
+  #join{padding:5rem 5vw}
+  .join-hed{font-size:clamp(2.2rem,10vw,3.5rem)}
+  .join-form{max-width:100%}
+
+  /* footer */
+  .foot-top{grid-template-columns:1fr;gap:2rem;padding-bottom:3rem}
+  .foot-bottom{flex-direction:column;text-align:center;gap:.8rem}
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE — SMALL MOBILE
+───────────────────────────────────────── */
+@media(max-width:420px){
+  .hero-main-hed{font-size:clamp(2.6rem,14vw,4rem)}
+  .frow{grid-template-columns:1fr}
+  .stat-bar{grid-template-columns:1fr 1fr}
+  .join-form{flex-direction:column;border:none;gap:.5rem}
+  .join-input{border:1px solid var(--ink);padding:.9rem 1rem}
+  .join-btn{padding:.9rem;width:100%}
+  .test-fade-l,.test-fade-r{width:60px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ldr-word">
+    <span>Z</span><span>i</span><span>m</span><span>m</span><span>i</span><span>l</span><span>l</span><span>i</span><span>o</span><span>n</span><span>a</span><span>i</span><span>r</span><span>e</span><span>s</span>
+  </div>
+  <div class="ldr-sub">Zimbabwe's Elite Lifestyle</div>
+</div>
+
+<!-- CURSOR -->
+<div id="c-dot"></div>
+<div id="c-ring"></div>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <span class="drawer-logo">Zimmillionaires</span>
+    <button class="drawer-close-btn" id="d-close" aria-label="Close menu">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-inner">
+    <a href="#about" onclick="closeDrawer()">About</a>
+    <a href="#featured" onclick="closeDrawer()">Stories</a>
+    <a href="#lifestyle" onclick="closeDrawer()">Lifestyle</a>
+    <a href="#presence" onclick="closeDrawer()">Community</a>
+    <a href="#advertise" onclick="closeDrawer()">Advertise</a>
+    <a href="#join" onclick="closeDrawer()">Subscribe</a>
+  </div>
+  <div class="drawer-foot">
+    <a href="https://instagram.com/zimmillionaires" target="_blank" title="Instagram">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" style="stroke:none"/></svg>
+    </a>
+    <a href="#" target="_blank" title="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a href="https://youtube.com/@zimmillionairez" target="_blank" title="YouTube">
+      <svg viewBox="0 0 24 24"><path d="M22.54 6.42A2.78 2.78 0 0 0 20.58 4.44C18.88 4 12 4 12 4s-6.88 0-8.58.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.96 1.96C5.12 20 12 20 12 20s6.88 0 8.58-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/></svg>
+    </a>
+    <a href="https://wa.me/263782583659" target="_blank" title="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <div class="nav-top">
+    <span class="nav-date">Harare, Zimbabwe &nbsp;·&nbsp; Est. 2020</span>
+    <a href="#hero" class="nav-logo"><img src="logo.png" alt="Zimmillionaires" style="height:38px;width:auto;object-fit:contain;display:block;filter:drop-shadow(0 0 6px rgba(17,16,16,.08))"/></a>
+    <div style="display:flex;align-items:center;gap:1.5rem">
+      <div class="nav-social">
+        <a href="https://instagram.com/zimmillionaires" target="_blank" class="nav-soc-link" title="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" style="stroke:none"/></svg>
+        </a>
+        <a href="#" target="_blank" class="nav-soc-link" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://youtube.com/@zimmillionairez" target="_blank" class="nav-soc-link" title="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42A2.78 2.78 0 0 0 20.58 4.44C18.88 4 12 4 12 4s-6.88 0-8.58.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.96 1.96C5.12 20 12 20 12 20s6.88 0 8.58-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" style="fill:var(--paper);stroke:none"/></svg>
+        </a>
+      </div>
+      <a href="#advertise" class="btn-primary" style="padding:.6rem 1.5rem;font-size:.54rem">Advertise</a>
+      <button class="nav-ham" id="nav-ham" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="nav-bottom">
+    <a href="#about">About</a>
+    <a href="#featured">Stories</a>
+    <a href="#lifestyle">Lifestyle</a>
+    <a href="#presence">Community</a>
+    <a href="#advertise">Partner</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#join">Subscribe</a>
+  </div>
+</nav>
+
+<!-- ═══ §1 HERO ═══ -->
+<section id="hero">
+  <div class="hero-text-col">
+    <div class="hero-kicker">
+      <div class="hero-kicker-line"></div>
+      Zimbabwe's Premier Lifestyle Publication
+    </div>
+    <div>
+      <h1 class="hero-main-hed">
+        Where the<br/>
+        <em>Elite</em>
+        Are Seen.
+      </h1>
+      <p class="hero-deck">The definitive stage for Zimbabwe's wealthiest, most ambitious, and most influential — their cars, homes, stories, and the culture they create.</p>
+    </div>
+    <div class="hero-actions">
+      <a href="#featured" class="btn-primary">Read the Magazine</a>
+      <a href="#advertise" class="btn-text">
+        Partner With Us
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-img-col">
+    <img src="elites.jpeg"
+         alt="Zimbabwe Elite Lifestyle"/>
+    <div class="hero-issue-badge">
+      <div class="hib-vol">Vol.</div>
+      <div class="hib-num">V</div>
+      <div class="hib-label">2025 Edition</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ §2 STATS ═══ -->
+<div class="stat-bar rv">
+  <div class="stat-cell">
+    <div class="stat-num" data-target="109000">0</div>
+    <div class="stat-label">Followers Across Platforms</div>
+  </div>
+  <div class="stat-cell d1">
+    <div class="stat-num" data-target="2420">0</div>
+    <div class="stat-label">Stories Published</div>
+  </div>
+  <div class="stat-cell d2">
+    <div class="stat-num" data-target="5">0</div>
+    <div class="stat-label">Years of Excellence</div>
+  </div>
+  <div class="stat-cell d3">
+    <div class="stat-num" data-target="10240">0</div>
+    <div class="stat-label">YouTube Views</div>
+  </div>
+</div>
+
+<!-- ═══ §3 ABOUT ═══ -->
+<section id="about" class="section section-border">
+  <div class="section-head rv">
+    <div>
+      <div class="section-kicker">Who We Are</div>
+      <h2 class="section-title">The Voice of <em>Zimbabwe's Elite</em></h2>
+    </div>
+    <a href="#join" class="link-see-all">Our Story<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="about-grid">
+    <div class="about-col rv-l">
+      <div class="about-overline">Our Identity</div>
+      <div class="about-pull">More than a<br/>media page —<br/><em>a movement.</em></div>
+      <p class="about-body">Zimmillionaires is Zimbabwe's pulse of affluence. We deliver exclusive access to the people, places, and moments that define wealth and success in Zimbabwe today — from Sir Wicknell's legendary generosity to the most breathtaking private garages on the continent.</p>
+      <p class="about-body">We are there first. We go deepest. We tell every story with style, precision, and the respect that Zimbabwe's elite deserves.</p>
+      <div class="about-img-wrap">
+        <img src="rollsroice2.jpeg" alt="Zimbabwe Business Elite" style="height:320px"/>
+        <div class="about-img-caption">Zimbabwe's finest — documented with care and told with conviction.</div>
+      </div>
+    </div>
+    <div class="about-divider"></div>
+    <div class="about-col rv-r">
+      <div class="about-overline">What We Cover</div>
+      <div class="pillars-list">
+        <div class="pillar-row">
+          <span class="pillar-num">01</span>
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3m-1 7h6a2 2 0 0 1 0 4H4a2 2 0 0 1 0-4h1"/><circle cx="16" cy="17" r="3"/><circle cx="7" cy="17" r="3"/></svg>
+          </div>
+          <div class="pillar-content">
+            <h4>Luxury Cars</h4>
+            <p>Zimbabwe's most jaw-dropping private garages and supercar collections, revealed.</p>
+          </div>
+        </div>
+        <div class="pillar-row">
+          <span class="pillar-num">02</span>
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="pillar-content">
+            <h4>Elite Residences</h4>
+            <p>Exclusive mansion tours and interiors that redefine architectural ambition in Zimbabwe.</p>
+          </div>
+        </div>
+        <div class="pillar-row">
+          <span class="pillar-num">03</span>
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div class="pillar-content">
+            <h4>Business Moguls</h4>
+            <p>Profiling Zimbabwe's most powerful entrepreneurs and the visions that drive them.</p>
+          </div>
+        </div>
+        <div class="pillar-row">
+          <span class="pillar-num">04</span>
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="pillar-content">
+            <h4>Entertainment & Culture</h4>
+            <p>High-society events, celebrity moments, and culture at Zimbabwe's highest level.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ §4 FEATURED STORIES ═══ -->
+<section id="featured" class="section section-border">
+  <div class="section-head rv">
+    <div>
+      <div class="section-kicker">Latest Coverage</div>
+      <h2 class="section-title">Featured <em>Stories</em></h2>
+    </div>
+    <a href="#join" class="link-see-all">View All Stories<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="stories-layout rv">
+    <div class="story-hero">
+      <img src="merceds.jpeg" alt="Sir Wicknell"/>
+      <div class="story-overlay">
+        <div class="story-category">Luxury Gifting</div>
+        <h3 class="story-hed">Sir Wicknell Blesses Zion Church Leader with a Rare Fleet of Mercedes Vehicles</h3>
+        <div class="story-meta">Arts &amp; Entertainment &nbsp;·&nbsp; Harare, Zimbabwe</div>
+      </div>
+    </div>
+    <div class="story-sm">
+      <img src="stage.jpeg" alt="Supercar"/>
+      <div class="story-overlay">
+        <div class="story-category">Car Collections</div>
+        <h3 class="story-hed">Winning is an artform that only
+the disciplined artist can perfect” jackiengarandeofficial</h3>
+        <div class="story-meta">Luxury Lifestyle</div>
+      </div>
+    </div>
+    <div class="story-sm">
+      <img src="freeman.jpeg" alt="Rolls Royce"/>
+      <div class="story-overlay">
+        <div class="story-category">Business Queens</div>
+        <h3 class="story-hed">Queen Vee's Rolls-Royce Collection — The Tour Zimbabwe Has Been Waiting For</h3>
+        <div class="story-meta">Arts &amp; Entertainment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ §5 LIFESTYLE ═══ -->
+<section id="lifestyle" class="section section-border">
+  <div class="section-head rv">
+    <div>
+      <div class="section-kicker">What We Cover</div>
+      <h2 class="section-title">Life at the <em>Very Top</em></h2>
+    </div>
+  </div>
+  <div class="ls-rail">
+    <div class="ls-tile rv d1">
+      <img src="scott.jpeg" alt="Luxury Cars"/>
+      <div class="ls-tile-body">
+        <div class="ls-tile-num">01</div>
+        <div class="ls-tile-icon"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3m-1 7h6a2 2 0 0 1 0 4H4a2 2 0 0 1 0-4h1"/><circle cx="16" cy="17" r="3"/><circle cx="7" cy="17" r="3"/></svg></div>
+        <h3>Luxury Cars</h3>
+        <p>Bugattis, Rolls-Royces, AMG supercars — Zimbabwe's most covetable collections, revealed.</p>
+        <a href="#join" class="ls-tile-link">Explore Section<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="ls-tile rv d2">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&auto=format&fit=crop&q=80" alt="Mansions"/>
+      <div class="ls-tile-body">
+        <div class="ls-tile-num">02</div>
+        <div class="ls-tile-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3>Elite Homes</h3>
+        <p>Architectural masterpieces that set the standard for luxury living across Zimbabwe.</p>
+        <a href="#join" class="ls-tile-link">Explore Section<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="ls-tile rv d3">
+      <img src="richest.jpeg" alt="Business Elite"/>
+      <div class="ls-tile-body">
+        <div class="ls-tile-num">03</div>
+        <div class="ls-tile-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <h3>Zimbabwe's Richest</h3>
+        <p>The billionaires, moguls, and power players shaping Zimbabwe's economic future.</p>
+        <a href="#join" class="ls-tile-link">Explore Section<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ §6 PULL QUOTE ═══ -->
+<section id="pullquote">
+  <div class="pq-rule-top"></div>
+  <div class="pq-rule-bottom"></div>
+  <div class="pq-col-l">
+    <span class="pq-vert">Zimmillionaires</span>
+    <div class="pq-dot"></div>
+    <div class="pq-dot"></div>
+  </div>
+  <div class="pq-col-r">
+    <span class="pq-vert">Since 2020</span>
+    <div class="pq-dot"></div>
+    <div class="pq-dot"></div>
+  </div>
+  <div class="pq-inner rv">
+    <span class="pq-open">"</span>
+    <p class="pq-text">Zimbabwe has always had its millionaires. Now, for the first time, they have a stage as magnificent as their story deserves.</p>
+    <p class="pq-source">— Zimmillionaires &nbsp;&nbsp;·&nbsp;&nbsp; Harare, Zimbabwe</p>
+  </div>
+</section>
+
+<!-- ═══ §7 PRESENCE ═══ -->
+<section id="presence" class="section section-border">
+  <div class="section-head rv">
+    <div>
+      <div class="section-kicker">Our Reach</div>
+      <h2 class="section-title">Zimbabwe's Largest <em>Luxury Community</em></h2>
+    </div>
+  </div>
+  <div class="presence-split">
+    <div class="rv-l">
+      <p style="font-family:var(--sans);font-size:.87rem;color:var(--muted);line-height:1.95;margin-bottom:1rem">With over 109,000 followers across platforms, Zimmillionaires is the most-trusted luxury lifestyle destination in Zimbabwe. When we publish, the nation pays attention.</p>
+      <p style="font-family:var(--sans);font-size:.87rem;color:var(--muted);line-height:1.95">Our audience is not merely large — it is affluent, aspirational, and deeply engaged. Brands and personalities partner with us to reach the people who truly matter.</p>
+      <div class="platform-table">
+        <div class="pt-row">
+          <div class="pt-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" style="stroke:none"/></svg></div>
+          <div class="pt-name">Instagram</div>
+          <div class="pt-count">109K Followers</div>
+          <div class="pt-bar-wrap"><div class="pt-bar-track"><div class="pt-bar-fill" style="width:90%"></div></div></div>
+        </div>
+        <div class="pt-row">
+          <div class="pt-icon"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+          <div class="pt-name">Facebook</div>
+          <div class="pt-count">109K Followers</div>
+          <div class="pt-bar-wrap"><div class="pt-bar-track"><div class="pt-bar-fill" style="width:88%"></div></div></div>
+        </div>
+        <div class="pt-row">
+          <div class="pt-icon"><svg viewBox="0 0 24 24"><path d="M22.54 6.42A2.78 2.78 0 0 0 20.58 4.44C18.88 4 12 4 12 4s-6.88 0-8.58.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.96 1.96C5.12 20 12 20 12 20s6.88 0 8.58-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" style="fill:var(--ink);stroke:none"/></svg></div>
+          <div class="pt-name">YouTube</div>
+          <div class="pt-count">10,240 Views</div>
+          <div class="pt-bar-wrap"><div class="pt-bar-track"><div class="pt-bar-fill" style="width:32%"></div></div></div>
+        </div>
+        <div class="pt-row">
+          <div class="pt-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <div class="pt-name">WhatsApp &amp; DM</div>
+          <div class="pt-count">Always Open</div>
+          <div class="pt-bar-wrap"><div class="pt-bar-track"><div class="pt-bar-fill" style="width:100%"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pres-right rv-r">
+      <div class="gal-cell"><img src="comm1.jpeg" alt=""/><div class="gal-hover"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+      <div class="gal-cell"><img src="comm2.jpeg" alt=""/><div class="gal-hover"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+      <div class="gal-cell"><img src="comm3.jpeg" alt=""/><div class="gal-hover"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+      <div class="gal-cell"><img src="comm4.jpeg" alt=""/><div class="gal-hover"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+      <div class="gal-cell"><img src="comm5.jpeg" alt=""/><div class="gal-hover"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ §8 ADVERTISE ═══ -->
+<section id="advertise" class="section section-border">
+  <div class="section-head rv">
+    <div>
+      <div class="section-kicker">Partner With Us</div>
+      <h2 class="section-title">Reach <em>Zimbabwe's Elite</em></h2>
+    </div>
+  </div>
+  <div class="adv-layout">
+    <div class="adv-col rv-l">
+      <div class="adv-overline">Why Advertise</div>
+      <h3 class="adv-hed">Put Your Brand in Front of<br/><em>the People Who Matter</em></h3>
+      <p class="adv-body">Our audience is not just large — it is affluent, aspirational, and deeply engaged. When Zimmillionaires endorses your brand, it reaches the people who have both the desire and the means to act on it.</p>
+      <p class="adv-body">We offer carefully crafted packages for businesses of every scale — from targeted shout-outs to comprehensive brand campaigns and full event coverage.</p>
+      <div class="pkg-stack">
+        <div class="pkg-item">
+          <div class="pkg-tier">Starter</div>
+          <div class="pkg-name">Single Platform Shout-Out</div>
+          <div class="pkg-tags">
+            <span class="pkg-tag">1 Post</span>
+            <span class="pkg-tag">Story Feature</span>
+            <span class="pkg-tag">Caption Credit</span>
+          </div>
+        </div>
+        <div class="pkg-item feat">
+          <div class="pkg-badge">Most Popular</div>
+          <div class="pkg-tier">Premium</div>
+          <div class="pkg-name">Full Multi-Platform Campaign</div>
+          <div class="pkg-tags">
+            <span class="pkg-tag">Instagram</span>
+            <span class="pkg-tag">Facebook</span>
+            <span class="pkg-tag">YouTube Feature</span>
+            <span class="pkg-tag">WhatsApp Broadcast</span>
+          </div>
+        </div>
+        <div class="pkg-item">
+          <div class="pkg-tier">Elite</div>
+          <div class="pkg-name">Custom Brand Partnership</div>
+          <div class="pkg-tags">
+            <span class="pkg-tag">Dedicated Content</span>
+            <span class="pkg-tag">Event Coverage</span>
+            <span class="pkg-tag">Long-Term Agreement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="adv-col rv-r">
+      <div class="form-hed">Begin Your Partnership</div>
+      <div class="form-sub">Fill in the form and our team will respond within 24 hours.</div>
+      <div class="frow">
+        <div class="fg"><label>Your Name</label><input type="text" placeholder="Full name"/></div>
+        <div class="fg"><label>Brand / Business</label><input type="text" placeholder="Brand name"/></div>
+      </div>
+      <div class="fg"><label>Email Address</label><input type="email" placeholder="email@example.com"/></div>
+      <div class="fg"><label>WhatsApp Number</label><input type="tel" placeholder="+263 78 258 3659"/></div>
+      <div class="fg">
+        <label>Package Interest</label>
+        <select>
+          <option>Starter — Single Shout-Out</option>
+          <option selected>Premium — Multi-Platform Campaign</option>
+          <option>Elite — Custom Partnership</option>
+          <option>I Need Guidance First</option>
+        </select>
+      </div>
+      <div class="fg"><label>Your Message</label><textarea rows="3" placeholder="Tell us about your brand and goals..."></textarea></div>
+      <button class="form-submit" id="fsub" onclick="submitForm()">Send Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ §9 TESTIMONIALS ═══ -->
+<section id="testimonials" class="section section-border">
+  <div class="section-head rv">
+    <div>
+      <div class="section-kicker">What They Say</div>
+      <h2 class="section-title">Trusted by <em>Zimbabwe's Best</em></h2>
+    </div>
+  </div>
+  <div class="test-marquee-wrap">
+    <div class="test-fade-l"></div>
+    <div class="test-fade-r"></div>
+    <div class="test-track">
+      <div class="test-card"><div class="test-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="test-quote">"Zimmillionaires gave our brand exposure we could never have achieved on our own. Their audience is genuinely engaged and deeply aspirational."</p><div class="test-author"><img class="test-av" src="ruvimbo.jpeg" alt=""/><div><div class="test-name">Tendai Moyo</div><div class="test-role">CEO, Moyo Luxury Imports</div></div></div></div>
+      <div class="test-card"><div class="test-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="test-quote">"After one Zimmillionaires post, our enquiries tripled overnight. This is the platform every premium Zimbabwean brand must be on."</p><div class="test-author"><img class="test-av" src="rollsroice2.jpeg" alt=""/><div><div class="test-name">Ruvimbo Chikara</div><div class="test-role">Founder, RC Fashion House</div></div></div></div>
+      <div class="test-card"><div class="test-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="test-quote">"They don't just post a brand — they build its story. The trust their audience has in Zimmillionaires is unmatched in Zimbabwe."</p><div class="test-author"><img class="test-av" src="ruvimbo.jpeg" alt=""/><div><div class="test-name">Brian Ncube</div><div class="test-role">Director, Prestige Motors ZW</div></div></div></div>
+      <div class="test-card"><div class="test-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="test-quote">"If you want to be seen by the right people in Zimbabwe, there is only one platform. Zimmillionaires. Full stop. No debate."</p><div class="test-author"><img class="test-av" src="ruvimbo.jpeg" alt=""/><div><div class="test-name">Panashe Mupfumi</div><div class="test-role">Owner, Elite Events ZW</div></div></div></div>
+      <!-- duplicates for seamless loop -->
+      <div class="test-card"><div class="test-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="test-quote">"Zimmillionaires gave our brand exposure we could never have achieved on our own. Their audience is genuinely engaged and deeply aspirational."</p><div class="test-author"><img class="test-av" src="ruvimbo.jpeg" alt=""/><div><div class="test-name">Tendai Moyo</div><div class="test-role">CEO, Moyo Luxury Imports</div></div></div></div>
+      <div class="test-card"><div class="test-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="test-quote">"After one Zimmillionaires post, our enquiries tripled overnight. This is the platform every premium Zimbabwean brand must be on."</p><div class="test-author"><img class="test-av" src="rollsroice2.jpeg" alt=""/><div><div class="test-name">Ruvimbo Chikara</div><div class="test-role">Founder, RC Fashion House</div></div></div></div>
+      <div class="test-card"><div class="test-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="test-quote">"They don't just post a brand — they build its story. The trust their audience has in Zimmillionaires is unmatched in Zimbabwe."</p><div class="test-author"><img class="test-av" src="ruvimbo.jpeg" alt=""/><div><div class="test-name">Brian Ncube</div><div class="test-role">Director, Prestige Motors ZW</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ §10 JOIN ═══ -->
+<section id="join">
+  <div class="join-inner rv">
+    <div class="section-kicker">Inner Circle</div>
+    <h2 class="join-hed">Never Miss a<br/><em>Defining Moment</em></h2>
+    <p class="join-sub">Subscribe for exclusive stories, first looks at Zimbabwe's most extraordinary lifestyles, and curated advertising opportunities delivered straight to your inbox.</p>
+    <div class="join-form">
+      <input class="join-input" type="email" placeholder="Your email address" id="jemail"/>
+      <button class="join-btn" id="jbtn" onclick="doJoin()">Subscribe</button>
+    </div>
+    <div class="social-links">
+      <span class="soc-sep">Follow us</span>
+      <a href="https://instagram.com/zimmillionaires" target="_blank" class="soc-a"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" style="stroke:none"/></svg></a>
+      <a href="#" target="_blank" class="soc-a"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a href="https://youtube.com/@zimmillionairez" target="_blank" class="soc-a"><svg viewBox="0 0 24 24"><path d="M22.54 6.42A2.78 2.78 0 0 0 20.58 4.44C18.88 4 12 4 12 4s-6.88 0-8.58.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.96 1.96C5.12 20 12 20 12 20s6.88 0 8.58-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" style="fill:var(--ink2);stroke:none"/></svg></a>
+      <a href="https://wa.me/263782583659" target="_blank" class="soc-a"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="foot-brand-name">Zimmillionaires</div>
+      <p class="foot-brand-body">Zimbabwe's premier luxury lifestyle media platform. Showcasing the millionaire life — from supercars to infinity and everything exquisite in between.</p>
+      <div class="foot-contact">
+        <a href="tel:+263782583659" class="foot-link"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.1 6.1l.95-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>078 258 3659</a>
+        <a href="/cdn-cgi/l/email-protection#f18b989c9c989d9d989e9f909883948bb1969c90989ddf929e9c" class="foot-link"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="__cf_email__" data-cfemail="93e9fafefefafffffafcfdf2fae1f6e9d3f4fef2faffbdf0fcfe">[email&#160;protected]</span></a>
+        <a href="#" class="foot-link"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Harare, Zimbabwe</a>
+      </div>
+    </div>
+    <div class="foot-col"><h5>Content</h5><ul><li><a href="#featured">Latest Stories</a></li><li><a href="#lifestyle">Luxury Cars</a></li><li><a href="#lifestyle">Elite Homes</a></li><li><a href="#lifestyle">Zimbabwe's Richest</a></li><li><a href="#featured">Entertainment</a></li></ul></div>
+    <div class="foot-col"><h5>Company</h5><ul><li><a href="#about">About Us</a></li><li><a href="#advertise">Advertise</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#join">Newsletter</a></li><li><a href="#join">Contact</a></li></ul></div>
+    <div class="foot-col"><h5>Follow</h5><ul><li><a href="https://instagram.com/zimmillionaires" target="_blank">Instagram</a></li><li><a href="#" target="_blank">Facebook</a></li><li><a href="https://youtube.com/@zimmillionairez" target="_blank">YouTube</a></li><li><a href="https://wa.me/263782583659" target="_blank">WhatsApp</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <p class="foot-copy">© 2025 <span>Zimmillionaires</span>. All rights reserved. Harare, Zimbabwe.</p>
+    <div class="foot-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+  </div>
+</footer>
+
+<script>
+/* IMMEDIATE REVEAL */
+document.addEventListener('DOMContentLoaded',function(){
+  setTimeout(function(){
+    document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(function(el){
+      el.classList.add('in');
+    });
+  },300);
+});
+
+/* DRAWER */
+function openDrawer(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('nav-ham').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('nav-ham').classList.remove('active');
+  document.body.style.overflow='';
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('nav-ham').addEventListener('click', openDrawer);
+  document.getElementById('d-close').addEventListener('click', closeDrawer);
+
+  /* NAV shadow on scroll */
+  window.addEventListener('scroll',function(){
+    document.getElementById('nav').classList.toggle('lifted', window.scrollY > 10);
+  });
+
+  /* COUNTERS */
+  function countUp(el){
+    var target=parseInt(el.dataset.target);
+    var dur=2000, step=target/(dur/16), v=0;
+    var t=setInterval(function(){
+      v+=step;
+      if(v>=target){v=target;clearInterval(t);}
+      el.textContent = v>=1000 ? Math.floor(v).toLocaleString() : Math.floor(v);
+    },16);
+  }
+  var co=new IntersectionObserver(function(entries){
+    entries.forEach(function(x){
+      if(x.isIntersecting){countUp(x.target);co.unobserve(x.target);}
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('.stat-num[data-target]').forEach(function(el){co.observe(el);});
+
+  /* SMOOTH SCROLL */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var target=document.querySelector(a.getAttribute('href'));
+      if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  });
+});
+
+/* FORM */
+function submitForm(){
+  var b=document.getElementById('fsub');
+  b.textContent='Sending…';b.style.opacity='.6';
+  setTimeout(function(){
+    b.textContent='✓ Enquiry Received';b.style.background='#3a6e3a';b.style.opacity='1';
+    setTimeout(function(){b.textContent='Send Enquiry';b.style.background='';},3500);
+  },1500);
+}
+
+/* SUBSCRIBE */
+function doJoin(){
+  var i=document.getElementById('jemail'),b=document.getElementById('jbtn');
+  if(!i.value||!i.value.includes('@')){
+    i.style.outline='2px solid #111';i.placeholder='Enter a valid email';
+    setTimeout(function(){i.style.outline='';i.placeholder='Your email address';},2000);
+    return;
+  }
+  b.textContent='✓ Subscribed';i.value='';
+  setTimeout(function(){b.textContent='Subscribe';},3500);
+}
+</script>
+</body>
+</html>
